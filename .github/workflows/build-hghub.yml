@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - uses: dtolnay/rust-toolchain@stable
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --config.package-import-method=copy
       - run: pnpm exec tauri build --no-bundle
       - name: Package Windows player and FFmpeg
         shell: pwsh
