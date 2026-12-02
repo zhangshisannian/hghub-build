@@ -1,0 +1,89 @@
+name: Build HGhub Android
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/build-android.yml
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Minireel/HGhub
+          ref: 9a2585edd21ed6117625d97894290d6c6558f2b5
+          persist-credentials: false
+      - name: Apply Android save feature
+        run: |
+          echo 'H4sIAAAAAAACA8U8a3PbRpLf9Ssm2JQDnMihSNF6IJJsRZLXSmzJJcnxbrlcXBAYirBAAAeAepzMqqRyycZ7m0vtxZfc5VGp3U1y2apNnNtLJdk4vvyXK0uWP+1fuO6ZAQhSAEVl7USuEMRMd09Pd08/Zoax7EaDFIubdkSMUmgGth+FpXDPNYuGawWebRVdFu14wRZt3QxJ/USQEdu12C6xpifOMjZG6cT0WcOcNkl5bGyiWh0pFotDjDMyOjo6zFjnz5PiZGGSjOIHvJieG0Yk8LyIzJKbnu2qlh24RoupDdthV9cubXhXjKip2i3fCyLaYpFB24GjaQWiUKpoz45IEi3DdmMSSA76w8AsRkY7sEubzC1JbkqG75egp4QIPfiu3WBhwgZ2A415gXVZ9tLdlsOR7AZR2a4dRuE6TFWNsTWN7I8UiaR509g2+uhhU8n0WqXmZrNdL/mOsccCpDh6WqTQ2GacFUJaWyA0zgdCFsg+CZjZDkJ7m+kkCtqMdASg6fl7F0CuAjZTVLGYVgObuZER2Z57xWlv2i7dihSQOscSwyjZMKce6pIHqNdY/UWb7VwJPFR8xmB5UDAcGlX5bKE8QUbFAxoGKYiQUzGoFAhaZC8/vEVMtSPmi8qLjlsQpTGdDehEjRXT0M+n1I3vQ9nIaRAz7SQm8HhsBamFQo1SM8uh53C7wDmnldkdWBkM/wOZyFyvhR4pZYL8wOGAfZOFIZ/KMHMeDJ+2jbZrZ1gSkiqdbB+nRc60ESTyOO1DuIhFz2y3wGugVw/7JSWGVAZBxoPjNC1Wb28enydv7llovCW9YHjDUEvtdKiZgkxIPE5p+sKSYgtMjOmCvRu1gx4HmhpfGQT+d3IyaOnFQstbe1ZPTjMwQsybkb1tR3vAMiYcw8LKLKcxMT091ThL6TQrn52yWF+WMzQ1me4MDc9DVKEKAQo+zp8fKfqGuWVsMhB3i3ILosKCRkbzetC2RgikHjwVInJECvkMjUc61rkZGH7TNkP6nB21DP80ck4i+onzTCCljKvTDWO8XKHUmqxOlMvl08i4S2sYCXehfyL5go+IwEXRZf44lXiTFObkWSagsYCrlcpkGVL1s2fNamW6fioBd4kNJeEu+JMTcSzFBXzuRsf6t4ERitz8PPDaJxpxVlaaOc8sQCnhqbIxMWkySifHpseqZuUkCWeSypNvJvBPbMB+K4FZdhveSTLOiNB5Us4GlXIemzCrVn0a5Mwmxi3jREvOIZYn6Rzwxy9rTAYo1Ln06tpyZiNE08jYXdo1mY96P518w8F2nAcsZTzByuPWhAnu2KzXy5Pm6WQcnmzPuQg/sU0viOcag2RnGwbh7EwXsEqcLpSrvEqUmECOzwlG5cyLOfRqsh3ZDtKG/C2Q5OXXi0bYvAzRdSD40i5kfpEXhDCd0fMvMObDY9nd9rbYfLA5Mmo6RhiSdZjvkm+HnoWtIRSro1isQrLGbEzqt42ARHbkQPq4HgW2u5nR3w6cAb0NL2gZURegMzI6QgQ/JMUPEfxI4cXKlTyhJKcmUJLT1cLkON/I4eCZpqD6gb0NLMDwDjGk1nQS608jusRTjaRJFun4FzDDCmnYbEeWt+OqmujpoBjxS5o420X5w7QwWc9SghF5Lduk8/zxnOc5zHDVhuGETAMxcHrnF7xWC0xJvDXaLgm7OlFtLiCdCEFpsX7wD3ccYhP0IONq245FX1xaW19eXaHriy/Ullc2yAypTPdgcUxOjAbsJjMjVXnw/QcHn/3HwW8+PHrl/qP3Xzr65GUi82ZYuuTw9bcf3Pv4wTe/eXj79cP3/6xovbQCBvm8223rdL9y8aMCZ+MRfSMIuZ2pfXan61yfFIWo9VIIvXZgMqBxFZcLElCRKN+V6xWGgKSh2WQtRp6aJUozinyF3LolidCmBxUWdpQrk3QM/pXTvT7463M0jIwgCq/ZUVNVSk3fLykaomDxdJIgj+5+ffDq6wfvf3rw7Z2Hdz49eO3Vw3/77PDO/x7d/fjRe6+dQnI4m6cS4wKDasHEGShlnUXCfAqCoZM4Ovj6L4fv3z76r9ce/eF3h5/9EVgTyj4FLxtNXBD946BmAunoQDfxQop9YeIDjyFhdocWEVsuVHPbtsUCeplZtrEODovRRVh3joercOkXG0trK/OXagurKxtLKxs1jHd9NMFBMfSDRgCLnK9C26NYUZ6DYdy24xxH8JlrgWB1tKkBUKLQBG8hvmRDRsFev3DiudaNEA2Xmyt3ohRmH4HA9okdUTu8xCJ4Ww0WbYjLqoamCE7TdolCijWqpLWQ/qPgSVvqM+SZAnmGPqNBJNli6kRVo3ZjqeVHwA5RLv4cYlomBWQMNxOBMeXpfWSxU3t6f30vBClS6bc27Ba7bDuOHapah7b8qpJNB/5r92izLxS+yPtVDeOnkykm7lHbYKk1yw4xBNeQt3gHdAB8C1isRXs+wipoQV4J+RyEEjDcg9hmNVzogJZynkvuth14LgYRuri8trSwsbr2y9ri6rWVS6vzi+tklCglIdJBA9hhTVoWUC9nQOaoAzzOJsMNtHhFUdsNWRDxM4mwIMWskXM6YUHgBbCuX3/v4N63h2//+sG9rw4++u+jLz/OYkwyA4TFCDmjw+qJ45dcOdSENR+xDejBV1VhwlUXUdjcHgqpJW+Aw120gwwGkoWJLMD3nGViuwIkzUISm7nt2CYvX7BUoC5X4iW7joRhXGDJsevNTQybNPSyBIGjmC0Lhmi1I6PuAHYYrTZUMTI16iD2dsQwYQdqRRfCBAgOJ1vc45+Ot+mwbebgC1cBb92VX7NNQikGO7UIzNRrRwheGRN/HBV8S+SZnlPbadoRg4XGQTBeFSLTL5jBnh9lToVHfXQoIq8isxjmnBCCFEyQGpY17ziqI6anFBucKnTjmIbjeDvMqkHJy9wQxMmb5y9d4r1Ja823zS0+7TFFy+AgaxwbDUJGZSTWMnxOQN/WxXyTBkMfO8dbTPzEzb98+XHuhbWh9fToSctRs18HLUuHzVMiFqjAsQYh0bIDCIpLfAX1mJpSsth2CV175oTjWaJ2aqC43b1YV2H3FYTbfbm4sXGldmVt9Re/jN/Wu68gcPmioRKXYPmAx/brlHWdkIr8trxtSAAjLc9tmE2YHswWUHnSoma5ACEJgOLQGdpsMnNL5Z10x7CjCyAcDa1qjJw5I8TuMHcTsiGNzJExDYOLTBi53/nbd7+FtOfh7z8/+vwjkec8uPcGJJIi8zn461eHf3zp8MOPD27/6cH9/3z4p28fvfNlZljiI9ku+FEoFJjRAgm0IXpCpMQ2UpzLNhI1cZkeeLvVdtQlIHxe2mse3n7r4LuXer1mPIzHUWEcMSBFy9zwVNGcqYJsrYCjpiak+YGq5fYfDxZjWp5mkvm1fQtcspxVHBMKPCERn1xrZa4gOcU3f3fwzStyolnsduPD8bSmJ5nkLKjPr6/WeVqpiRmkI3Uf/x0CDhvsWoXSJdmE0LISgN6EldEWWCsW5qC1HjtTjo3QAOftZGcV0urPUYuFUeDtqYNiE0I5DESbBYTJXSync7ASIn6kIlUi8fAMKa2GTpq5bo1Iwzh5P2ZOqddO71rm1XJPmUjiMhHd9CJ3aV6wl1Eo9vgKm+djoGmxc6yKB51f2IBqsbZ6ZWkFsp2Fq5cxx95YW1rSTtoxyj3+zNyyyYWOj0nGGuNWvUGpMTlVaTDjpD2jfHp5m0b5GGLXaBx3jXBnYYTMJHczoNsNdUlilrt8vVTiBaYR0m7S2yoZ/lYJ7CI5wp/Dw0BCZiCRg0KtFe+/xjmnjotmVpFvuxS5o0HbdcGqJI/PX3XtaI03KQmaWP1XxObVrNK/e6WQkvSTP/LA/BwSByczpVh6c8OZ0KBj+QGaHIQmjWp6eqo8ZlUoLVtsujJZHs6oBhIebF0DUZ/c5uQOq29BPSlPUE7oXnDsIU6OTjpBHyCEfCSpFhN0Mj1tUTpRnqxajA2nlgFkBytlAOLjV4kXbNKbeKuAzodYwVGDP5b+sQ1+/ySojWbg7YRDqmbAxY5BwhiAFq+aSsOaKk9TOjU2PW42xodUzyDCJyhoEOqTPwT8h2M9XgiNOPB4BW8O8s/ujnMet+mIS+JbWt0/yOWDwLYYD92eu86CbduEsjkEPlyI4cxS0TXrBOK877nA2QrmVWQ/RacjgkpeTNcww1hALhFVNcXpJq+yeiVCc25lKH1brz94AF6K5w/Sk5nwdAfGEDtQC45nblHmGH7IrDVmOFhAqykUuVSCdjI+hSrekvJUBcsFIqUKwxaIPOalzy2vLNbmr26s1hbWluY3lrQ+TiB+tx1kRWzpDbUOT74WM8DyT0aOj9SmLHOqUae0PjU5NdmYHG5NDkF+8MocgsATPnLrbv1k9kut56nKDKBiCvkmPr+BizvMNAh7ZpwDE19SNs5OVScNSqvVat0azz0vzqPSL988OC7GcpmfFcJDHBY2XFgcWMrWzKYH0wxVFFgdxKiTM3xrVcN6lX9Lex9wbY4Dxq/rMy8yc6Y2N6eiqXe4CB0iNtpBn7gDFFdPfruO4/FNN1bjfKlnQuY0CgSyP3IGGIGaE5QFSDppT1T50Ku8rpu5EjA8n7A45bl0QYYFUxgPNUuQII3fKS51LPPdncDwVXEJ7hgax5IIkIGqtqWde7bnpER2U8kdHtbEX/FsR/aahmsyh0LVLb454HA1XszhyQdZAZf7bLoOQxZ8Oa8uDzRu6mcean6g0DOJGLSvkJOSbhpQ/0t1CklzidY9z0nrskdivRFFspBn/Ghfjl3vt/ducxzvJxr1CoPSq3K2Xp7IvxKRQuy36lSXPPMuV1OH3nLGUGWoSV36s+tmY1NuZtQ8tI24JlG0GyOJBupiBw+65Td5YK7ygXVdvOm63OkDi5cd14K9AlG1OV132Y6qQA6Me7h4Az+1TiCatX31FniSAjF8+5a4S5/a+AMOmsCWw09xfJsGbNOGKBXUJK81yc3xQqz/AjmHU3pM9+8bgVdc+aP0WAq6SqjKwPnGB8Y1LgxdlyUfJ6IKRuS1zO7f6paqpkNlR6NcGWoC+SMrU8AVrfjU/0fUaeZ9gyeh1vyBTtJsIpZEuwmVH6RhnghP8UR4SiTCWeu5xzFl6CBr73YYu+n/69Pm49PssUtyx7X6eDWcPWDeeGlNm2InEBR8jEaehnOKkl5FuF6UowzQBv8hVRUTFPgcaAad9HIU25I1wVYQr/RN5jLMhOL2p6738iVkBxOERKkmZt13SJRAoDhr8niykEMFd0qlPmriSHUIQCveWu0D7kofVFKr4131QSFY0s4Kw90uGYorU2fPjo9Dtsnqpjlujg8KxSnkrHCc6ha5ZZXvcMKjUo6VZ+Cv5ngukkhZTanOwOOg2CS5BdcAUNdt39R1PK3HHX5V4AXiPBirLch5jFaoCfQRnveM/uy6VLwU3g2oBtIMpJWoglh1IuGhALjITaRA8O5O0r4ORs9mnqkV5E2ui9A5V4iztBqmrOK+WW/SWui9y8YzrjCydF2Ufrq+xp8zPKUuSKgkoR3srkaFe0qsFI+VJLeXhYz6ElyeZAMRnBjFOzZ7PMHVcF+5FjWZq95q3SKtbr7cn5zHc03m2H8KQ72tGj/34mdxD7579+juBwdf/+XhvbcOP/hQHNw9+vUbh29/IQ7GxDWhXr+HbidEYUM05sWLrg8RaKDgoGN9vICfqLW8Oiy/eIVx9atK6rqbgioMLFa7GYLGdPx8St1X2oGj6KJWEufL4uw7bhNv0MyVq+j80TkmDG6Q4EP9GgsC9Ra7RRiNvFrIlaxq3QOXIT1iv8JRpzUAUnncQ62mDTJRkrTBdKWwBPwoD+69enjn7uFvXz74/PbBG28p4DojL81WJ8/NiJukpuc2KEqsxxf09SUX+o1xdnaC0gmzUZken8hzNP3Y/Z6mv1/sBkzhbsAUP0rhYUF5WpyYKLo8NU/OUOQlWPyJLBKxN0sVpYARXvEDz2qbfA8M0cTdGx4DMrv4PVaFe2pFyhn78IrfhKRoW2CZdsOGcK+TjBSA0x4MFHYH4fkRwMi4p9QZWCFbZNvymA7RXbBocuIPps+cIb7rt4jFthUZahT4fhVtnsRHTlDqGQ73gOVqZUw5HnHwl2Fi2zAsXWBQn0bhrlBVVo80g/K0OWWZaAYWGzcnj8ebTNzECDJ7hQlMdk1AbtusMXBf+IM08IsLhuNg3VvAl6VGg2EPfF1jDf7k3h3WyZ7PBN4KSrJDGoHXIkqALcqzCeV9AutzQVxcuwYT83YS0PPcvopgX2EJkrTSDu/uwYVc9TL3SqlcKsGntOR1mwGvmODZoUBLw6YucADsaBeWJ0G5XJlgOb3wkjYEU8eI0L3lj9KdSaPF7+2lQaWfTENx8cKAabAwEhx0oa7InQkhz3ke2sMuSmmRhVuR5y804R0xUevVccwOq1X5g2hx7g1m3TBwV7XRdjkVgpai7nPPDfPzQlukDSK4zeKt1oLcOgG3PCsvu4LH7v4Ms+7tgqXMCoOZubhx+dKivb3kMJTInMrP4MHb4pXAFNiL+C5yCQmT+mGnY4TRtSZjjoRWx9K9uPhfYHuzImCfI796WrAfR+Zlq6PHTdL5dH5FYPF273cgCVjRgsQ5jGKpn3xeB7/CUxWwxXX+9QaEkXgdyCsDHF4mTLEo0xfFk8sV/O6wYBW3vzg9TW5zyZiTjKPyS8Syteciq+AMB8DdLx46pRnP7PNzChE2O3MifsfJG0x1P5GKTvrElErGeqSVpGXX+RPULahdMurMuSEvzary+rxG+S88FaJonW4QjTxQIb/vLC+NvP7Fg2/+5ej+/YfvfX5w/9//9t27ChkV86H8worE7F5UwStCuCEoKInUT7Zqyc5g91pHV4ZSPwIk9dv8602I4AWAuwjPG7OJPhUlbVx8uFlVXnuRYi3UtmDhnZNv2uycpBKDCQKJ84TqfXZu326oT+GQmtS1pD8rnB4W5RviMiIHjykCN4VKZQwMXqBhn8Tg15hinEh7tlPgU7ohNwUq4/wXGZWq/F9rPLkF7xsuc+SV4ln+glFzZm6mCVkzC8TJ3Aq/2OCwTcPcK3KgInbj+gPAytz+vsUiw3Z05cH99w/eevno7ieHr7yqFKSthbry6KXbeE2/gEUKz2uVo7v/fPT5t0oh2XdXHt65d/Tlpw+++deH335/9PVdpdAC16krh+99efDRuyLPRjK//6vSuc6ZuNGZKcHoM/V2FOE1jMA2ig7a9axy8Or/PHrns0cf/OHwg+8V4rkLDpSfs/tSO1cQW3iqztzM8oLjQUER2v/EZvfLU53S3ExJkIQvQgxzM5a9nSuLumftKXMiv9gXMpzFu6PIvwJOrR+5uVnEriJIoh3jkVyosAmqN9tRqKTu6e0n0YuPFOfOqLuuH+SalMKBohIv51qz+8JtdbpCSbm6zpzsBq6V9I8a/u+lTxTSvTZ2/62D22+gQjuJqFLbH/GY3RGa3s4it5AQ5Y03hKW4KxUQd9poEnpdcvuee8HYhmQhYukZJdS73Z20Dew3ZOs55eDNtw+/wl/YHLz/xeGdr47eeVMBu0q/SkxYK2GIQopxQSDxV1Tk8kVYttGFNPMgFdmcbu0IulnSERYS0tjwM+fUY6hKDKpwc11nEd55C9Pj9a2d1Lj/D/jjE+ZjSAAA' | base64 -d | gzip -d | git apply -
+      - uses: actions/checkout@v4
+        with:
+          repository: FFmpeg/FFmpeg
+          ref: 3a0867c2bfda4a4d4309ca1a8cbdc6175e67f587
+          path: ffmpeg-src
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - name: Install Android build tools
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses >/dev/null || true
+          "$SDKM" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+      - run: pnpm install --frozen-lockfile --config.package-import-method=copy
+      - run: pnpm tauri android init --ci
+      - name: Compile ARM64 media helper
+        working-directory: ffmpeg-src
+        run: |
+          tool="$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          ./configure --target-os=android --arch=aarch64 --enable-cross-compile --cc="$tool/aarch64-linux-android24-clang" --cxx="$tool/aarch64-linux-android24-clang++" --ar="$tool/llvm-ar" --nm="$tool/llvm-nm" --ranlib="$tool/llvm-ranlib" --strip="$tool/llvm-strip" --sysroot="$tool/../sysroot" --enable-pic --extra-ldflags="-pie -Wl,-z,max-page-size=16384" --disable-autodetect --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-everything --enable-ffmpeg --enable-protocol=http,tcp,crypto,file --enable-demuxer=hls,mpegts,mov,aac,mp3,matroska --enable-muxer=mp4 --enable-parser=h264,hevc,aac,mpegaudio,av1 --enable-decoder=h264,hevc,aac,mp3,av1 --enable-bsf=aac_adtstoasc,extract_extradata,h264_mp4toannexb,hevc_mp4toannexb
+          make -j"$(nproc)" ffmpeg
+          dst="../src-tauri/gen/android/app/save-libs/arm64-v8a"
+          mkdir -p "$dst"
+          cp ffmpeg "$dst/libhgsave.so"
+          "$tool/llvm-strip" "$dst/libhgsave.so"
+      - name: Package media helper as native executable
+        run: |
+          cat >> src-tauri/gen/android/app/build.gradle.kts <<'GRADLE'
+
+          android {
+              sourceSets.getByName("main").jniLibs.srcDir("save-libs")
+              packaging.jniLibs.useLegacyPackaging = true
+          }
+          GRADLE
+      - run: pnpm tauri android build --apk --split-per-abi --target aarch64
+      - name: Sign and verify private test APK
+        run: |
+          set -euo pipefail
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          apk=$(find src-tauri/gen/android/app/build/outputs/apk -name '*release*.apk' -print -quit)
+          test -n "$apk"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/test.p12" -storetype PKCS12 -storepass android -alias hgtest -keyalg RSA -keysize 2048 -validity 3650 -dname 'CN=HGhub personal build'
+          mkdir artifacts
+          out=artifacts/HGhub-Save-arm64.apk
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/test.p12" --ks-pass pass:android --out "$out" "$apk"
+          "$BT/apksigner" verify "$out"
+          unzip -tqq "$out"
+          unzip -Z1 "$out" > "$RUNNER_TEMP/apk-files"
+          grep -Fx 'lib/arm64-v8a/libhgsave.so' "$RUNNER_TEMP/apk-files"
+          "$BT/aapt" dump badging "$out" > "$RUNNER_TEMP/badging"
+          grep -F "package: name='com.hghub.playersave'" "$RUNNER_TEMP/badging"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HGhub-Android-arm64
+          path: artifacts/HGhub-Save-arm64.apk
+          if-no-files-found: error
